@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mealth Tracker — Your Mental Health Companion</title>
+
+<!-- CSS -->
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: Arial, sans-serif; line-height:1.6; background:#f4f4f4; color:#222; }
+
+  .container { width:85%; margin:auto; max-width:1200px; }
+
+  /* Hero section with animated gradient */
+  .hero-section {
+    background: linear-gradient(-45deg, #4a78d1, #6fa8dc, #7ad0c3, #9ee3d7);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color:#fff;
+    text-align:center;
+    padding:100px 0;
+  }
+  @keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+  }
+
+  .hero-section h1 { font-size:3rem; margin-bottom:10px; text-shadow: 2px 2px 5px rgba(0,0,0,0.3);}
+  .hero-section p { font-size:1.3rem; margin-bottom:20px; text-shadow: 1px 1px 3px rgba(0,0,0,0.2); }
+
+  .btn-primary, .btn-secondary {
+    background:#fff; color:#4a78d1; padding:12px 30px;
+    text-decoration:none; border-radius:30px; font-weight:bold; cursor:pointer;
+    display:inline-block; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .btn-primary:hover, .btn-secondary:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  /* Features Section */
+  .features-section { padding:60px 0; background:#fefefe; opacity:1; transition: opacity 0.5s ease; }
+  .features-section h2 { text-align:center; margin-bottom:30px; font-size:2rem; color:#4a78d1; }
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:25px; }
+  .card {
+    background:#fff; border-radius:10px; padding:25px; text-align:center;
+    box-shadow:0 3px 8px rgba(0,0,0,0.12); transition: transform 0.4s, box-shadow 0.4s;
+    opacity:0; transform: translateY(20px);
+  }
+  .card.show { opacity:1; transform: translateY(0); }
+  .card:hover { transform: translateY(-10px); box-shadow:0 10px 20px rgba(0,0,0,0.2); }
+  .card h3 { margin-bottom:12px; color:#4a78d1; }
+
+  /* CTA Section */
+  .cta-section { background:#4a78d1; color:#fff; text-align:center; padding:45px 0; }
+  footer { text-align:center; padding:20px 0; background:#222; color:#fff; }
+
+</style>
+
+<!-- Confetti Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+</head>
+<body>
+
+<!-- Hero Section -->
+<header class="hero-section">
+  <div class="container">
+    <h1>Mealth Tracker</h1>
+    <p>Track your mood, reflect on your feelings, and gain insights into your mental health journey.</p>
+    <a class="btn-primary">Learn More</a>
+  </div>
+</header>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+  <div class="container">
+    <h2>Why Use Mealth Tracker?</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Daily Mood Logs</h3>
+        <p>Quickly log your mood each day and capture context with notes or tags.</p>
+      </div>
+      <div class="card">
+        <h3>Visual Insights</h3>
+        <p>View trends over time to see what affects your day-to-day wellbeing.</p>
+      </div>
+      <div class="card">
+        <h3>Personal Journal</h3>
+        <p>Write your thoughts freely or with helpful prompts that guide deeper reflection.</p>
+      </div>
+      <div class="card">
+        <h3>Reminders & Goals</h3>
+        <p>Set reminders to check in or set goals for habits that support your mental wellbeing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+  <div class="container">
+    <h2>Start Tracking Your Mental Health Today</h2>
+    <p>Simple, supportive, and insightful — Mealth Tracker helps you understand your mind better.</p>
+    <a class="btn-secondary">Get Started Now</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>Group 61 • Mealth Tracker • 2026</p>
+</footer>
+
+<!-- JavaScript -->
+<script>
+  // 🎉 Confetti animation
+  function launchConfetti() {
+      const duration = 3*1000;
+      const animationEnd = Date.now() + duration;
+      const colors = ['#ff0a54','#ff477e','#ff7096','#ff85a1','#fbb1b8'];
+      (function frame(){
+          const timeLeft = animationEnd - Date.now();
+          if(timeLeft <=0) return;
+          const particleCount = 50*(timeLeft/duration);
+          confetti({ particleCount, angle:60, spread:55, origin:{x:0}, colors:colors });
+          confetti({ particleCount, angle:120, spread:55, origin:{x:1}, colors:colors });
+          requestAnimationFrame(frame);
+      })();
+  }
+
+  // 🌅 Dynamic greeting
+  window.addEventListener("load", function(){
+      const hour = new Date().getHours();
+      let greeting = "Welcome to Mealth Tracker!";
+      if(hour <12) greeting = "Good morning! Start your day mindfully!";
+      else if(hour<18) greeting = "Good afternoon! Let's check your mental health!";
+      else greeting = "Good evening! Time to reflect and relax!";
+      alert(greeting);
+  });
+
+  // 🔽 Smooth scroll + fade-in
+  document.querySelector(".btn-primary").addEventListener("click", function(){
+      const features = document.getElementById("features");
+      features.scrollIntoView({behavior:"smooth"});
+      // Animate cards
+      const cards = features.querySelectorAll(".card");
+      cards.forEach((card,i)=>{
+          setTimeout(()=>{ card.classList.add("show"); }, i*200);
+      });
+  });
+
+  // 🎯 Confetti on Get Started
+  document.querySelector(".btn-secondary").addEventListener("click", function(){
+      launchConfetti();
+      alert("Awesome! You’re taking charge of your mental health!");
+  });
+</script>
+
+</body>
+</html>
